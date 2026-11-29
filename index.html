@@ -35,7 +35,7 @@
     }
     /* ---------- Base ---------- */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { height: 100%; }
+    html { height: 100%; overflow-x: hidden; overflow-x: clip; }
     body {
       min-height: 100dvh;
       font-family: var(--sans);
@@ -104,7 +104,7 @@
     }
     .animated-link:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 
-    main { margin: auto 0; padding: 96px 0; }
+    main { margin: auto 0; padding: 64px 0; }
 
     /* ---------- Napkin (WebGL procedural cloth) ---------- */
     .napkin {
@@ -252,7 +252,7 @@
       }
       nav { gap: 12px; font-size: 13px; }
       .animated-link > span:first-child { white-space: nowrap; }
-      main { padding: 128px 0; }
+      main { padding: 60px 0; }
       .napkin { width: 267.3px; margin-left: 5px; margin-bottom: 52px; }
     }
     @media (min-width: 640px) {
