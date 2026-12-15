@@ -78,7 +78,7 @@
     /* ---------- Page frame ---------- */
     .page {
       display: flex; flex-direction: column; min-height: 100dvh;
-      width: min(1172px, 70%); margin: 0 auto;
+      width: min(1172px, calc(100% - 52px)); margin: 0 auto;
       padding-bottom: max(30px, env(safe-area-inset-bottom));
     }
     header { padding-top: max(32px, env(safe-area-inset-top)); }
@@ -110,7 +110,7 @@
     .napkin {
       position: relative;
       display: block;
-      width: clamp(267.3px, 21.8vw, 366.3px);
+      width: clamp(267.3px, 31.26%, 366.3px);
       aspect-ratio: 1;
       margin: 0 0 clamp(48px, 7.5vh, 80px) 12px;
       padding: 0;
