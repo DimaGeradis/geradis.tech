@@ -107,13 +107,14 @@
     /* ---------- Image blocks ----------
        Row clipped at the right content edge — the same line the menu
        rests against. Proportions from the ref, % of the content width:
-       card1 47.5% | gap 7.5% | card2 33.9% | gap 3.9% | card3 33.9% (clipped). */
+       1 47.5% | gap 7.5% | 2 33.9% | gap 3.9% | 3 33.9% (clipped). */
     .strip {
       display: flex; align-items: flex-start;
       overflow: hidden;
     }
     .card {
       flex: 0 0 auto;
+      overflow: hidden;
       aspect-ratio: 1;
       background: #f1f2f4;
       display: grid; place-items: center;
@@ -139,7 +140,8 @@
     }
     .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card:hover { background: #f4f5f7; }
-    .card:hover .ph { transform: translateY(-3px); color: #828b94; }
+    .card img { transition: transform .3s ease; }
+    .card:hover img { transform: scale(1.04); }
 
     /* ---------- Intro copy ---------- */
     .intro {
@@ -239,21 +241,11 @@
         <div class="card">
           <img src="../../assets/img/verstak-1.png" alt="Verstak — workbench, image 1">
         </div>
-        <div class="card" role="img" aria-label="Плейсхолдер — место для изображения 2">
-          <svg class="ph" viewBox="0 0 148 100" aria-hidden="true" focusable="false">
-            <rect x="4.5" y="4.5" width="139" height="91" rx="9" fill="none" stroke="currentColor" stroke-width="9"/>
-            <path d="M14 86.5 L55 26 L96 86.5 Z" fill="currentColor"/>
-            <path d="M72 86.5 L100 44 L128 86.5 Z" fill="currentColor"/>
-            <circle cx="112" cy="25" r="10" fill="currentColor"/>
-          </svg>
+        <div class="card">
+          <img src="../../assets/img/ph-access.webp" alt="Placeholder — request access, image 2">
         </div>
-        <div class="card" role="img" aria-label="Плейсхолдер — место для изображения 3">
-          <svg class="ph" viewBox="0 0 148 100" aria-hidden="true" focusable="false">
-            <rect x="4.5" y="4.5" width="139" height="91" rx="9" fill="none" stroke="currentColor" stroke-width="9"/>
-            <path d="M14 86.5 L55 26 L96 86.5 Z" fill="currentColor"/>
-            <path d="M72 86.5 L100 44 L128 86.5 Z" fill="currentColor"/>
-            <circle cx="112" cy="25" r="10" fill="currentColor"/>
-          </svg>
+        <div class="card">
+          <img src="../../assets/img/ph-access.webp" alt="Placeholder — request access, image 3">
         </div>
       </div>
 
