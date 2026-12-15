@@ -143,6 +143,32 @@
     .card img { transition: transform .3s ease; }
     .card:hover img { transform: scale(1.04); }
 
+    /* ---------- Access placeholders: grab + копирование email ---------- */
+    .ph-access { cursor: grab; }
+    .ph-access:active { cursor: grabbing; }
+    .ph-access:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    .ph-toast {
+      position: fixed;
+      left: 0; right: 0; bottom: 24px;
+      margin-inline: auto;
+      width: fit-content;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      background: rgba(28, 25, 22, .92);
+      color: #faf7f2;
+      font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transform: translateY(4px) scale(0.96);
+      transition: transform .18s ease, opacity .18s ease;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .ph-toast.show { transform: translateY(0) scale(1); opacity: 1; }
+
     /* ---------- Intro copy ---------- */
     .intro {
       max-width: 550px;
@@ -241,10 +267,10 @@
         <div class="card">
           <img src="../../assets/img/verstak-1.png" alt="Verstak — workbench, image 1">
         </div>
-        <div class="card">
+        <div class="card ph-access" role="button" tabindex="0" aria-label="Запросить доступ — скопировать email d.geradis@gmail.com">
           <img src="../../assets/img/ph-access.webp" alt="Placeholder — request access, image 2">
         </div>
-        <div class="card">
+        <div class="card ph-access" role="button" tabindex="0" aria-label="Запросить доступ — скопировать email d.geradis@gmail.com">
           <img src="../../assets/img/ph-access.webp" alt="Placeholder — request access, image 3">
         </div>
       </div>
@@ -330,6 +356,47 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(EMAIL_TEXT).then(showTip).catch(copyFallback);
         } else copyFallback();
+      });
+    })();
+
+    // ---- Access placeholders: клик — копировать email + тултип ----------
+    (() => {
+      const EMAIL = 'd.geradis@gmail.com';
+      let toast = null, timer = 0;
+      function showToast() {
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.className = 'ph-toast';
+          toast.setAttribute('role', 'status');
+          toast.textContent = 'Запросите доступ. Email скопирован в буфер обмена';
+          document.body.appendChild(toast);
+        }
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+      function copyFallback() {
+        const ta = document.createElement('textarea');
+        ta.value = EMAIL;
+        ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        if (ok) showToast();
+      }
+      function copyEmail(e) {
+        e.preventDefault();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(showToast).catch(copyFallback);
+        } else copyFallback();
+      }
+      document.querySelectorAll('.ph-access').forEach(el => {
+        el.addEventListener('click', copyEmail);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyEmail(e); }
+        });
       });
     })();
   </script>
