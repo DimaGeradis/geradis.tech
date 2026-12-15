@@ -149,10 +149,8 @@
     .ph-access:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
     .ph-toast {
       position: fixed;
-      left: 0; right: 0; bottom: 24px;
-      margin-inline: auto;
-      width: fit-content;
-      max-width: calc(100vw - 32px);
+      left: 0; top: 0;
+      max-width: calc(100vw - 24px);
       text-align: center;
       background: rgba(28, 25, 22, .92);
       color: #faf7f2;
@@ -363,7 +361,7 @@
     (() => {
       const EMAIL = 'd.geradis@gmail.com';
       let toast = null, timer = 0;
-      function showToast() {
+      function showToast(x, y) {
         if (!toast) {
           toast = document.createElement('div');
           toast.className = 'ph-toast';
@@ -371,11 +369,28 @@
           toast.textContent = 'Запросите доступ. Email скопирован в буфер обмена';
           document.body.appendChild(toast);
         }
+        toast.style.left = '0px';
+        toast.style.top = '0px';
+        const w = toast.offsetWidth, h = toast.offsetHeight;
+        let tx = x - w / 2;
+        tx = Math.max(12, Math.min(tx, innerWidth - w - 12));
+        let ty = y + 16;
+        if (ty + h > innerHeight - 12) ty = y - h - 16;
+        if (ty < 12) ty = 12;
+        toast.style.left = Math.round(tx) + 'px';
+        toast.style.top = Math.round(ty) + 'px';
         toast.classList.add('show');
         clearTimeout(timer);
         timer = setTimeout(() => toast.classList.remove('show'), 2400);
       }
-      function copyFallback() {
+      function coordsFor(e, el) {
+        if (typeof e.clientX === 'number' && (e.clientX || e.clientY)) {
+          return [e.clientX, e.clientY];
+        }
+        const r = el.getBoundingClientRect();
+        return [r.left + r.width / 2, r.bottom + 8];
+      }
+      function copyFallback(x, y) {
         const ta = document.createElement('textarea');
         ta.value = EMAIL;
         ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
@@ -384,13 +399,16 @@
         let ok = false;
         try { ok = document.execCommand('copy'); } catch (e) {}
         ta.remove();
-        if (ok) showToast();
+        if (ok) showToast(x, y);
       }
       function copyEmail(e) {
         e.preventDefault();
+        const [x, y] = coordsFor(e, e.currentTarget);
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(EMAIL).then(showToast).catch(copyFallback);
-        } else copyFallback();
+          navigator.clipboard.writeText(EMAIL)
+            .then(() => showToast(x, y))
+            .catch(() => copyFallback(x, y));
+        } else copyFallback(x, y);
       }
       document.querySelectorAll('.ph-access').forEach(el => {
         el.addEventListener('click', copyEmail);
