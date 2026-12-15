@@ -139,6 +139,11 @@
       transition: transform .3s ease, color .3s ease;
     }
     .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+       /* 3-я карточка обрезана краем контейнера: вписываем картинку в видимую
+          полоску, чтобы «закрытый глаз» был виден, как в мобильной версии */
+       @media (min-width: 701px) {
+         .card:nth-child(3) img { width: 22%; justify-self: start; }
+       }
     .card:hover { background: #f4f5f7; }
     .card img { transition: transform .3s ease; }
     .card:hover img { transform: scale(1.04); }
