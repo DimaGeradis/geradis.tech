@@ -49,9 +49,129 @@
       width: min(1172px, calc(100% - 52px)); margin: 0 auto;
       padding-bottom: max(30px, env(safe-area-inset-bottom));
     }
-    header { padding-top: max(32px, env(safe-area-inset-top)); }
-    nav { display: flex; justify-content: flex-end; align-items: center; gap: 24px; font-size: 14px; }
-
+    /* ---------- Header: белая полоса как на vi-service.ru ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 1020;
+      background: #fff;
+      border-bottom: 1px solid #e5e7e8;
+      padding-top: env(safe-area-inset-top);
+    }
+    .site-header__in {
+      width: min(1172px, calc(100% - 52px));
+      margin-inline: auto;
+      display: flex; align-items: center; gap: 24px;
+      min-height: 72px;
+    }
+    .brand {
+      margin-right: auto;
+      display: flex; align-items: center; gap: 12px;
+      color: inherit; text-decoration: none;
+    }
+    .brand__word { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+    .brand__logo { display: block; width: 38px; height: 38px; }
+    .site-header__nav {
+      display: flex; align-items: center; gap: 28px;
+      font-size: 14px; font-weight: 500;
+    }
+    .nav-link {
+      display: flex; align-items: center; gap: 8px;
+      min-height: 72px; white-space: nowrap;
+      color: inherit; text-decoration: none;
+    }
+    .nav-link svg, .menu-item svg {
+      width: 20px; height: 20px; flex: 0 0 20px;
+      fill: none; stroke: currentColor; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: color .16s ease;
+    }
+    .nav-link svg { color: #767d83; }
+    .menu-item svg { width: 24px; height: 24px; flex-basis: 24px; }
+    .nav-link:hover, .nav-link:hover svg,
+    .menu-item:hover, .menu-item:hover svg { color: #d60000; }
+    .menu-btn {
+      display: none;
+      flex-direction: column; justify-content: center; align-items: center;
+      width: 64px; height: 48px; gap: 0;
+      border: 0; border-radius: 8px;
+      background: transparent; color: var(--ink);
+      font: inherit; font-size: 11px; line-height: 16px;
+      cursor: pointer;
+    }
+    .menu-btn:hover, .menu-btn:focus-visible,
+    .menu-btn[aria-expanded="true"] { background: #f0f3f6; }
+    .menu-btn svg {
+      width: 24px; height: 24px;
+      fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+    }
+    .menu-btn[aria-expanded="true"] svg { display: none; }
+    .menu-btn[aria-expanded="true"]::before {
+      content: ""; width: 24px; height: 24px;
+      background: linear-gradient(45deg, transparent 46%, currentColor 46% 54%, transparent 54%),
+                  linear-gradient(-45deg, transparent 46%, currentColor 46% 54%, transparent 54%);
+      background-size: 16px 16px; background-repeat: no-repeat; background-position: center;
+    }
+    .mobile-menu { display: none; }
+    .mobile-menu:not([hidden]) {
+      position: absolute; top: 100%; left: 0; right: 0;
+      display: grid; gap: 2px;
+      padding: 6px 10px 16px;
+      background: #fff;
+      border-top: 1px solid #e5e7e8;
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 12px 20px #14243412;
+      max-height: calc(100dvh - var(--header-h, 72px) - 12px);
+      overflow-y: auto;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity .18s ease, transform .18s ease;
+      pointer-events: none;
+    }
+    .mobile-menu.is-open:not([hidden]) {
+      opacity: 1; transform: translateY(0); pointer-events: auto;
+    }
+    .menu-item {
+      display: flex; align-items: center; gap: 12px;
+      min-height: 48px; padding: 12px;
+      border: 0; border-radius: 8px;
+      background: transparent;
+      font: inherit; font-size: 15px; font-weight: 500;
+      color: #1c2126; text-decoration: none;
+      text-align: left; white-space: nowrap; width: 100%;
+      cursor: pointer;
+    }
+    .menu-item svg { color: #767d83; }
+    .menu-item::after {
+      content: ""; flex: 0 0 8px; height: 8px; margin-left: auto;
+      border: solid #8a97a4; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+    }
+    .menu-item:hover::after { border-color: #d60000; }
+    .menu-backdrop {
+      position: fixed; inset: var(--header-h, 72px) 0 0;
+      z-index: 1015;
+      background: #1424344d;
+      opacity: 0;
+      transition: opacity .18s ease;
+    }
+    .menu-backdrop.is-open { opacity: 1; }
+    html:has(.menu-open) { overflow: hidden; }
+    .brand:focus-visible, .nav-link:focus-visible, .menu-btn:focus-visible, .menu-item:focus-visible {
+      outline: 2px solid #d60000; outline-offset: -2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-menu, .menu-backdrop { transition: none; transform: none; }
+    }
+    @media (max-width: 991.98px) {
+      .site-header__in {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr) 64px;
+        align-items: center; gap: 12px;
+        min-height: 64px; padding-block: 8px;
+      }
+      .menu-btn { display: flex; grid-column: 1; grid-row: 1; }
+      .brand { grid-column: 2; grid-row: 1; justify-self: center; margin-right: 0; gap: 10px; }
+      .brand__word { font-size: 18px; }
+      .brand__logo { width: 30px; height: 30px; }
+      .site-header__nav { display: none; }
+    }
     /* animated underline links */
     .animated-link {
       color: inherit; text-decoration: none;
@@ -222,7 +342,6 @@
         margin-left: max(26px, env(safe-area-inset-left));
         margin-right: max(26px, env(safe-area-inset-right));
       }
-      nav { gap: 12px; font-size: 13px; }
       .animated-link > span:first-child { white-space: nowrap; }
       main {
         display: grid;
@@ -253,15 +372,33 @@
 </head>
 <body>
 
-  <div class="page">
-    <header>
-      <nav aria-label="Main navigation">
-        <a class="animated-link" href="../../"><span>Home page</span></a>
-        <a class="animated-link" href="#products"><span>Products</span></a>
-        <a class="animated-link" href="#about"><span>About</span></a>
-        <a class="animated-link" href="#" id="contact-copy" aria-label="Скопировать d.geradis@gmail.com в буфер обмена"><span>Contact</span><span class="contact-tooltip" role="status" aria-live="polite">email скопирован в буфер обмена</span></a>
+  <header class="site-header">
+    <div class="site-header__in">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню сайта">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Меню</span>
+      </button>
+      <a class="brand" href="../../">
+        <span class="brand__word">Для</span>
+        <img class="brand__logo" src="logo_vishka.png" alt="Ви.ру" width="38" height="38">
+      </a>
+      <nav class="site-header__nav" aria-label="Основные разделы">
+        <a class="nav-link" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 10.5 12 4l7.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5h-4v5H6a1.5 1.5 0 0 1-1.5-1.5Z"/></svg><span>Home page</span></a>
+        <a class="nav-link" href="#products"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7.5 12 3.5l7.5 4v8L12 19.5l-7.5-4Z"/><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v8"/></svg><span>Products</span></a>
+        <a class="nav-link" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.75h.01"/></svg><span>About</span></a>
+        <a class="nav-link" href="#" id="contact-copy" aria-label="Скопировать d.geradis@gmail.com в буфер обмена"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg><span>Contact</span><span class="contact-tooltip" role="status" aria-live="polite">email скопирован в буфер обмена</span></a>
       </nav>
-    </header>
+    </div>
+    <nav class="mobile-menu" id="site-menu" aria-label="Все разделы" hidden>
+      <a class="menu-item" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 10.5 12 4l7.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5h-4v5H6a1.5 1.5 0 0 1-1.5-1.5Z"/></svg><span>Home page</span></a>
+      <a class="menu-item" href="#products"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7.5 12 3.5l7.5 4v8L12 19.5l-7.5-4Z"/><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v8"/></svg><span>Products</span></a>
+      <a class="menu-item" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.75h.01"/></svg><span>About</span></a>
+      <button class="menu-item" type="button" data-menu-copy aria-label="Скопировать d.geradis@gmail.com в буфер обмена"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg><span>Contact</span></button>
+    </nav>
+  </header>
+  <div class="menu-backdrop" id="menu-backdrop" hidden aria-hidden="true"></div>
+
+  <div class="page">
 
     <main>
       <h1 class="gp-title">/verstak</h1>
@@ -419,6 +556,96 @@
         el.addEventListener('click', copyEmail);
         el.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyEmail(e); }
+        });
+      });
+    })();
+
+    // ---- Бургер-меню (механика как на vi-service.ru) -----------------------
+    (() => {
+      const header = document.querySelector('.site-header');
+      const btn = document.querySelector('.menu-btn');
+      const menu = document.getElementById('site-menu');
+      const backdrop = document.getElementById('menu-backdrop');
+      if (!header || !btn || !menu || !backdrop) return;
+      let open = false, timer = 0;
+
+      const setHeaderH = () => {
+        const h = Math.ceil(header.getBoundingClientRect().height);
+        document.body.style.setProperty('--header-h', h + 'px');
+      };
+      setHeaderH();
+      window.addEventListener('resize', setHeaderH, { passive: true });
+
+      const finishClose = () => { menu.hidden = true; backdrop.hidden = true; };
+      function close(restoreFocus) {
+        if (!open) return;
+        open = false;
+        clearTimeout(timer);
+        menu.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        document.body.classList.remove('menu-open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Открыть меню сайта');
+        timer = setTimeout(finishClose, 180);
+        if (restoreFocus) btn.focus();
+      }
+      function openMenu() {
+        if (open) return;
+        open = true;
+        clearTimeout(timer);
+        finishClose();
+        menu.hidden = false;
+        backdrop.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', 'Закрыть меню сайта');
+        document.body.classList.add('menu-open');
+        requestAnimationFrame(() => {
+          menu.classList.add('is-open');
+          backdrop.classList.add('is-open');
+        });
+      }
+      btn.addEventListener('click', () => (open ? close(true) : openMenu()));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+      backdrop.addEventListener('click', () => close(true));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && open) { e.preventDefault(); close(true); }
+      });
+      matchMedia('(min-width: 992px)').addEventListener('change', (e) => {
+        if (e.matches) { clearTimeout(timer); close(false); finishClose(); }
+      });
+
+      // Contact в выпадающем меню: копировать email + тост
+      const EMAIL = 'd.geradis@gmail.com';
+      let toast = null, toastTimer = 0;
+      function showToast(x, y) {
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.className = 'ph-toast';
+          toast.setAttribute('role', 'status');
+          toast.textContent = 'email скопирован в буфер обмена';
+          document.body.appendChild(toast);
+        }
+        toast.style.left = '0px'; toast.style.top = '0px';
+        const w = toast.offsetWidth, h = toast.offsetHeight;
+        let tx = Math.max(12, Math.min(x - w / 2, innerWidth - w - 12));
+        let ty = y + 16;
+        if (ty + h > innerHeight - 12) ty = y - h - 16;
+        if (ty < 12) ty = 12;
+        toast.style.left = Math.round(tx) + 'px';
+        toast.style.top = Math.round(ty) + 'px';
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+      menu.querySelectorAll('[data-menu-copy]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const r = el.getBoundingClientRect();
+          const x = r.left + r.width / 2, y = r.bottom;
+          const done = () => { showToast(x, y); close(false); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(done).catch(() => {});
+          }
         });
       });
     })();
