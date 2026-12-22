@@ -34,7 +34,8 @@
     }
     /* ---------- Base ---------- */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { height: 100%; overflow-x: hidden; overflow-x: clip; }
+    html { height: 100%; overflow-x: hidden; overflow-x: clip; scrollbar-gutter: stable; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
     body {
       min-height: 100dvh;
       font-family: var(--sans);
@@ -378,7 +379,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         <span>Меню</span>
       </button>
-      <a class="brand" href="../../">
+      <a class="brand" href="#top">
         <span class="brand__word">Для</span>
         <img class="brand__logo" src="logo_vishka.png" alt="Ви.ру" width="38" height="38">
       </a>
@@ -405,13 +406,13 @@
 
       <div class="strip">
         <div class="card">
-          <img src="../../assets/img/verstak-1.png" alt="Verstak — workbench, image 1">
+          <img src="verstak-1.png" alt="Verstak — workbench, image 1">
         </div>
         <div class="card ph-access" role="button" tabindex="0" aria-label="Запросить доступ — скопировать email d.geradis@gmail.com">
-          <img src="../../assets/img/ph-access.webp" alt="Placeholder — request access, image 2">
+          <img src="ph-access.webp" alt="Placeholder — request access, image 2">
         </div>
         <div class="card ph-access" role="button" tabindex="0" aria-label="Запросить доступ — скопировать email d.geradis@gmail.com">
-          <img src="../../assets/img/ph-access.webp" alt="Placeholder — request access, image 3">
+          <img src="ph-access.webp" alt="Placeholder — request access, image 3">
         </div>
       </div>
 
@@ -607,6 +608,9 @@
       btn.addEventListener('click', () => (open ? close(true) : openMenu()));
       menu.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
       backdrop.addEventListener('click', () => close(true));
+      document.addEventListener('click', (e) => {
+        if (open && !menu.contains(e.target) && !btn.contains(e.target)) close();
+      });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && open) { e.preventDefault(); close(true); }
       });
