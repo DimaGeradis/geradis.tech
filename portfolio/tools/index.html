@@ -1070,6 +1070,23 @@
       document.querySelectorAll('.pcar, .fcar').forEach(initCarousel);
     })();
 
+    // ---- Карточки без картинки: плейсхолдер «Глаз» вместо надписи -----------
+    // Если картинка слайда не загрузилась (файла ещё нет на сервере) —
+    // в карточке показывается ph-access.webp, а не alt-текст.
+    (() => {
+      const PH = 'ph-access.webp';
+      const swap = (img) => {
+        if (img.dataset.phDone) return;      // защита от повторной подмены
+        img.dataset.phDone = '1';
+        img.src = PH;                        // относительный путь — как у остальных
+      };
+      document.querySelectorAll('.cslide img').forEach((img) => {
+        img.addEventListener('error', () => swap(img));
+        // картинка уже успела не загрузиться до запуска скрипта
+        if (img.complete && img.naturalWidth === 0) swap(img);
+      });
+    })();
+    
     // ---- Модалка «Контакты»: открыть/закрыть салфетку -----------------------
     (() => {
       const sheet = document.getElementById('sheet');
