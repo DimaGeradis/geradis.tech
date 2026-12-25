@@ -312,30 +312,23 @@
     .car-dots button.is-active { background: var(--dot); border-color: var(--dot); }
     .car-dots button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
-    /* Переключатель левой карусели — «стрелка-петля» (по образцу):
-       белая объёмная изогнутая стрелка на серой плашке,
-       выступает за правый край карточки примерно наполовину. */
+    /* Переключатель левой карусели — стрелка-иконка. */
     .cnext {
       position: absolute; right: -27px; top: 50%;
       transform: translateY(-50%);
       width: 54px; height: 64px;
-      padding: 0; border: 0;
-      background: #b3b3b3;
-      border-radius: 8px;
-      display: grid; place-items: center;
+      padding: 0; border: 0; background: none;
       cursor: pointer; z-index: 2;
-      box-shadow: 0 8px 16px rgba(28, 36, 45, .26);
-      transition: background .2s ease, box-shadow .2s ease;
       -webkit-tap-highlight-color: transparent;
     }
-    .cnext svg {
-      width: 43px; height: 51px; display: block;
-      filter: drop-shadow(2.5px 3.5px 2.5px rgba(28, 36, 45, .3));
+    .cnext img {
+      display: block; width: 100%; height: 100%;
+      object-fit: fill; /* пропорции иконки почти совпадают с кнопкой */
+      filter: drop-shadow(0.8px 0 0 rgba(28,36,45,.42)) drop-shadow(-0.8px 0 0 rgba(28,36,45,.42)) drop-shadow(0 0.8px 0 rgba(28,36,45,.42)) drop-shadow(0 -0.8px 0 rgba(28,36,45,.42)) drop-shadow(0 1.5px 2px rgba(28,36,45,.18));
+      transition: transform .25s ease;
     }
-    .cnext svg path { transition: transform .25s ease; }
-    .cnext:hover { background: #a6a6a6; box-shadow: 0 8px 18px rgba(28, 36, 45, .28); }
-    .cnext:hover svg path { transform: translateY(-1.5px); }
-    .cnext:active svg path { transform: translateY(0); }
+    .cnext:hover img { transform: translateX(-1.5px); }
+    .cnext:active img { transform: translateX(0); }
     .cnext:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
     /* Левая (большая) карусель: 1 слайд во всю ширину колонки.
@@ -674,10 +667,7 @@
                   </div>
                 </div>
                 <button class="cnext" type="button" aria-label="Следующий слайд">
-                  <svg viewBox="0 0 210 247" aria-hidden="true" focusable="false">
-                    <path d="M72 16L72 58C72 90 98 99 126 103C156 107 178 112 190 119" fill="none" stroke="#d6d8db" stroke-width="11" stroke-linecap="round"/>
-                    <path fill="#fff" d="M69 225.5L17.5 182L70 135.5L73 145.5L106.1 142.4L130.2 138L151 131.1L168.8 122.2L192.7 104.4L194.5 114.1L193.6 160.7L191.4 170.1L182.3 183.4L166.7 196L148.1 205.5L119.7 213.5L75.1 218.4Z"/>
-                  </svg>
+                  <img src="nav_icon.png" alt="" aria-hidden="true" draggable="false">
                 </button>
               </div>
               <div class="car-dots" aria-label="Слайды предложения"></div>
@@ -722,10 +712,7 @@
                   </div>
                 </div>
                 <button class="cnext" type="button" aria-label="Следующий слайд">
-                  <svg viewBox="0 0 210 247" aria-hidden="true" focusable="false">
-                    <path d="M72 16L72 58C72 90 98 99 126 103C156 107 178 112 190 119" fill="none" stroke="#d6d8db" stroke-width="11" stroke-linecap="round"/>
-                    <path fill="#fff" d="M69 225.5L17.5 182L70 135.5L73 145.5L106.1 142.4L130.2 138L151 131.1L168.8 122.2L192.7 104.4L194.5 114.1L193.6 160.7L191.4 170.1L182.3 183.4L166.7 196L148.1 205.5L119.7 213.5L75.1 218.4Z"/>
-                  </svg>
+                  <img src="nav_icon.png" alt="" aria-hidden="true" draggable="false">
                 </button>
               </div>
               <div class="car-dots" aria-label="Слайды предложения"></div>
@@ -773,10 +760,7 @@
                   </div>
                 </div>
                 <button class="cnext" type="button" aria-label="Следующий слайд">
-                  <svg viewBox="0 0 210 247" aria-hidden="true" focusable="false">
-                    <path d="M72 16L72 58C72 90 98 99 126 103C156 107 178 112 190 119" fill="none" stroke="#d6d8db" stroke-width="11" stroke-linecap="round"/>
-                    <path fill="#fff" d="M69 225.5L17.5 182L70 135.5L73 145.5L106.1 142.4L130.2 138L151 131.1L168.8 122.2L192.7 104.4L194.5 114.1L193.6 160.7L191.4 170.1L182.3 183.4L166.7 196L148.1 205.5L119.7 213.5L75.1 218.4Z"/>
-                  </svg>
+                  <img src="nav_icon.png" alt="" aria-hidden="true" draggable="false">
                 </button>
               </div>
               <div class="car-dots" aria-label="Слайды"></div>
