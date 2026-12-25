@@ -238,16 +238,16 @@
       font-size: clamp(15px, 1.9vw, 17px); font-weight: 700; line-height: 1.45;
       list-style: disc;
     }
+    
+    /* Иконка «5 min». */
     .letter-time {
-      position: absolute; right: 18px; bottom: 14px;
-      display: inline-flex; align-items: center; gap: 6px;
+      display: flex; justify-content: flex-end;
+      margin-top: 14px;
       color: var(--vi-muted);
-      font-size: 12px; font-weight: 500; line-height: 1;
     }
-    .letter-time svg {
-      width: 14px; height: 14px; flex: 0 0 14px;
-      fill: none; stroke: currentColor; stroke-width: 1.8;
-      stroke-linecap: round; stroke-linejoin: round;
+    .letter-time svg { display: block; width: 45px; height: 39px; }
+    .letter-time svg text {
+      font-family: var(--sans); font-weight: 700; fill: currentColor;
     }
     .note {
       margin-top: clamp(24px, 3.6vw, 43px);
@@ -649,9 +649,16 @@
             <li>Масштабирование трафика</li>
             <li>Сокращение издержек на заказ</li>
           </ul>
-          <span class="letter-time" title="Время чтения">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 2.5h5M12 2.5V5"/><circle cx="12" cy="13.5" r="7.6"/><path d="M12 10.2v3.3l2.4 1.5"/></svg>
-            <span>5 мин</span>
+          <span class="letter-time" title="Время чтения: 5 минут" role="img" aria-label="Время чтения: 5 минут">
+            <svg viewBox="0 0 45 39" aria-hidden="true" focusable="false">
+              <rect x="17" y="1.6" width="8" height="3.6" rx="1.8" fill="currentColor"/>
+              <path d="M21 5.2v5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M13.5 14.6 10.6 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M12 8.4 7.8 11.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M31.3 16.4A12.5 12.5 0 1 0 31.3 30.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <text x="21" y="29.8" font-size="17" font-weight="700" text-anchor="middle">5</text>
+              <text x="36" y="27.2" font-size="9" font-weight="700" text-anchor="middle">min</text>
+            </svg>
           </span>
         </section>
 
