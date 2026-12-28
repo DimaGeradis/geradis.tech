@@ -224,6 +224,7 @@
       border-radius: 16px;
       box-shadow: 0 12px 26px rgba(28, 36, 45, .07);
       padding: clamp(20px, 2.8vw, 26px) clamp(20px, 2.4vw, 26px);
+      padding-bottom: 44px; /* запас под иконку в углу */
     }
     .letter-hello { font-size: clamp(14px, 1.5vw, 15px); line-height: 1.45; color: var(--vi-muted); }
     .letter-title {
@@ -240,15 +241,8 @@
     }
     
     /* Иконка «5 min». */
-    .letter-time {
-      display: flex; justify-content: flex-end;
-      margin-top: 14px;
-      color: var(--vi-muted);
-    }
-    .letter-time svg { display: block; width: 45px; height: 39px; }
-    .letter-time svg text {
-      font-family: var(--sans); font-weight: 700; fill: currentColor;
-    }
+    .letter-time { position: absolute; right: 14px; bottom: 10px; color: var(--vi-muted); }
+    .letter-time svg { display: block; width: 38px; height: 28px; }
     .note {
       margin-top: clamp(24px, 3.6vw, 43px);
       max-width: 46rem;
@@ -336,7 +330,7 @@
     .pcar .car-view {
       --inset: 0%;
       border: 1px solid #e6e8ea;
-      border-radius: 12px;
+      /* border-radius: 12px; */
       background: #fff;
       box-shadow: 0 18px 36px rgba(28, 36, 45, .2), 0 4px 10px rgba(28, 36, 45, .1);
     }
@@ -354,14 +348,13 @@
     .fcar .car-track { gap: 4.23%; }
     .fcar .cslide {
       flex: 0 0 53.2%; aspect-ratio: 1;
-      background: #f1f2f4;
+      background: #fff;
       border: 1px solid #dfe3e6; /* серый бордер без ховера */
-      transition: background .3s ease, border-color .2s ease, box-shadow .2s ease;
+      transition: border-color .2s ease, box-shadow .2s ease;
     }
     .fcar .cslide img { transition: transform .3s ease; }
     .fcar .cslide:hover {
-      background: #f4f5f7;
-      border-color: var(--ink); /* чёрный бордер по ховеру */
+      border-color: #757575; /* тёмно-серый бордер по ховеру */
       box-shadow: 0 6px 18px rgba(38, 50, 61, .08); /* слабая тень */
     }
     .fcar .cslide:hover img { transform: scale(1.11); }
@@ -649,20 +642,17 @@
             <li>Масштабирование трафика</li>
             <li>Сокращение издержек на заказ</li>
           </ul>
-          <span class="letter-time" title="Время чтения: 5 минут" role="img" aria-label="Время чтения: 5 минут">
-            <svg viewBox="0 0 45 39" aria-hidden="true" focusable="false">
-              <rect x="17" y="1.6" width="8" height="3.6" rx="1.8" fill="currentColor"/>
-              <path d="M21 5.2v5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M13.5 14.6 10.6 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M12 8.4 7.8 11.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M31.3 16.4A12.5 12.5 0 1 0 31.3 30.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-              <text x="21" y="29.8" font-size="17" font-weight="700" text-anchor="middle">5</text>
-              <text x="36" y="27.2" font-size="9" font-weight="700" text-anchor="middle">min</text>
+          <span class="letter-time" title="Время чтения: 5 минут">
+            <svg viewBox="0 0 38 28" aria-hidden="true" focusable="false">
+              <path d="M11.6 1.5h6.8M15 1.5v5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="15" cy="16.8" r="9.6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+              <text x="15" y="20.7" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">5</text>
+              <text x="31.5" y="18.4" font-size="6.5" font-weight="700" text-anchor="middle" fill="currentColor">min</text>
             </svg>
           </span>
         </section>
 
-        <p class="note">Некоторые гипотезы подтверждены и готовы к пилоту, предлагаю обсудить детали и цифры на созвоне.</p>
+        <p class="note">Некоторые гипотезы подтверждены и готовы к пилоту. Предлагаю обсудить детали и цифры на созвоне.</p>
 
         <section class="deck" id="products" aria-label="Проект 1: СамСервис">
           <h2 class="deck-title">1. СамСервис<span class="accent">.</span></h2>
