@@ -227,7 +227,15 @@
     }
     .letter-hello { font-size: clamp(14px, 1.5vw, 15px); line-height: 1.45; color: var(--vi-muted); }
     @media (min-width: 992px) {
-      .letter-hello { font-size: 13px; white-space: nowrap; }
+  .letter {
+    width: -moz-fit-content;
+    width: -webkit-fit-content;
+    width: fit-content;
+    min-width: 412px;
+    max-width: none;
+  }
+  .letter-hello { white-space: nowrap; }
+}
     }
     .letter-title {
       margin-top: clamp(8px, 1.3vw, 14px);
