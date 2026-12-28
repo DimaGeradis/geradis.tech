@@ -604,7 +604,9 @@
        1) картинка слайда: замените src у <img> внутри <figure class="cslide">
        2) подпись-пилюля: текст внутри <figcaption>
        3) количество точек подстраивается автоматически под число .cslide
-       4) первый показанный слайд: data-start у .pcar/.fcar (номер минус 1) */
+       4) первый показанный слайд: data-start у .pcar/.fcar (номер минус 1)
+       5) правая карусель (.fcar) — замкнутое кольцо: клоны слайдов вокруг
+          оригиналов создаются автоматически, руками ничего добавлять не нужно */
   </style>
 </head>
 <body>
@@ -979,6 +981,11 @@
     })();
 
     // ---- Карусели: слайды, точки, стрелка-«язычок», свайп -------------------
+    // ---- Карусели: слайды, точки, стрелка-«язычок», свайп -------------------
+    // Правая карусель (.fcar) — замкнутое кольцо: когда активна первая карточка,
+    // слева от неё выглядывает последняя. Вокруг оригинальных слайдов (до и после)
+    // добавляются клоны всех слайдов, а после каждого перехода позиция незаметно
+    // возвращается в средний набор — сдвиг ровно на период, кольцо бесшовное.
     (() => {
       function initCarousel(root) {
         const frame = root.querySelector('.car-frame');
@@ -990,7 +997,22 @@
         const slides = Array.from(track.children).filter(el => el.classList.contains('cslide'));
         if (slides.length < 2) { if (dotsBox) dotsBox.remove(); if (next) next.remove(); return; }
         const film = root.classList.contains('fcar');
-        let index = Math.min(parseInt(root.dataset.start || '0', 10) || 0, slides.length - 1);
+        const N = slides.length;
+        let index = Math.min(parseInt(root.dataset.start || '0', 10) || 0, N - 1);
+
+        // Кольцо: [клоны][оригиналы][клоны] — по полному набору с каждой стороны,
+        // чтобы соседи существовали в обоих направлениях всегда.
+        if (film) {
+          const makeClone = (s) => {
+            const c = s.cloneNode(true);
+            c.setAttribute('aria-hidden', 'true'); // дубликаты не читает скринридер
+            const img = c.querySelector('img');
+            if (img) { img.setAttribute('loading', 'eager'); img.setAttribute('alt', ''); }
+            return c;
+          };
+          slides.forEach((s) => track.insertBefore(makeClone(s), slides[0]));
+          slides.forEach((s) => track.appendChild(makeClone(s)));
+        }
 
         // точки строятся автоматически по числу слайдов
         const dotBtns = [];
@@ -1005,35 +1027,73 @@
           });
         }
 
+        // pos — номер потомка трека: у .fcar с учётом набора клонов слева
+        // (оригиналы начинаются с N), у .pcar — обычный номер слайда
+        let pos = (film ? N : 0) + index;
+
         function metrics() {
           // шаг и позиция считаются по реальной раскладке (offsetLeft не зависит от transform)
-          const base = slides[0].offsetLeft;
-          const pitch = slides.length > 1 ? slides[1].offsetLeft - base : view.clientWidth;
+          const kids = track.children;
+          const first = kids[0];
+          const pitch = kids.length > 1 ? kids[1].offsetLeft - first.offsetLeft : view.clientWidth;
           if (!film) return { pitch: pitch, inset: 0, base: 0 };
           const insetRaw = parseFloat(getComputedStyle(view).getPropertyValue('--inset'));
           const inset = (insetRaw || 14.3) / 100 * view.clientWidth;
-          return { pitch: pitch, inset: inset, base: view.offsetLeft + inset - track.offsetLeft - base };
+          return { pitch: pitch, inset: inset, base: view.offsetLeft + inset - track.offsetLeft - first.offsetLeft };
         }
         function render(animate) {
           const m = metrics();
           track.style.transition = animate ? 'transform .45s cubic-bezier(.22,.61,.36,1)' : 'none';
-          const x = m.base - index * m.pitch;
+          const x = m.base - pos * m.pitch;
           track.style.transform = 'translate3d(' + x + 'px,0,0)';
-          dotBtns.forEach((b, i) => b.classList.toggle('is-active', i === index));
+          dotBtns.forEach((b, i) => b.classList.toggle('is-active', i === pos % N));
+        }
+        // Кольцо: молча, без анимации, вернуться в средний набор.
+        // Сдвиг ровно на период (N шагов) — клоны один в один как оригиналы,
+        // поэтому для глаза это происходит незаметно.
+        function rebaseNow() {
+          if (!film) return;
+          if (pos >= N && pos < 2 * N) return;
+          pos = N + (((pos % N) + N) % N);
+          render(false);
+        }
+        let rebaseTimer = 0;
+        function scheduleRebase() {
+          if (!film) return;
+          clearTimeout(rebaseTimer);
+          rebaseTimer = setTimeout(rebaseNow, 480); // переход — .45s
+        }
+        function settle(target, animate) {
+          pos = target;
+          render(animate !== false);
+          scheduleRebase();
         }
         function go(i, animate) {
-          index = (i % slides.length + slides.length) % slides.length;
-          render(animate !== false);
+          if (!film) {
+            index = ((i % N) + N) % N;
+            settle(index, animate);
+            return;
+          }
+          // по кольцу — кратчайшим путём, без длинных проскоков через весь трек
+          const cur = ((pos % N) + N) % N;
+          const want = ((i % N) + N) % N;
+          let delta = want - cur;
+          if (delta > N / 2) delta -= N;
+          if (delta < -N / 2) delta += N;
+          settle(pos + delta, animate);
         }
-        if (next) next.addEventListener('click', () => go(index + 1));
+        function move(d, animate) { go((!film ? index : ((pos % N) + N) % N) + d, animate); }
+        if (next) next.addEventListener('click', () => move(1));
 
         // свайп пальцем и перетаскивание курсором
         let dragging = false, startX = 0, baseX = 0, dx = 0;
         view.addEventListener('pointerdown', (e) => {
           if (e.pointerType === 'mouse' && e.button !== 0) return;
+          clearTimeout(rebaseTimer);
+          rebaseNow(); // если не успели вернуться в средний набор — вернёмся сейчас
           dragging = true; dx = 0; startX = e.clientX;
           const m = metrics();
-          baseX = m.base - index * m.pitch;
+          baseX = m.base - pos * m.pitch;
           track.style.transition = 'none';
           if (view.setPointerCapture) { try { view.setPointerCapture(e.pointerId); } catch (err) {} }
         });
@@ -1045,7 +1105,7 @@
         const end = () => {
           if (!dragging) return;
           dragging = false;
-          if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+          if (Math.abs(dx) > 40) move(dx < 0 ? 1 : -1);
           else render(true);
         };
         view.addEventListener('pointerup', end);
@@ -1055,7 +1115,7 @@
         let rTimer = 0;
         window.addEventListener('resize', () => {
           clearTimeout(rTimer);
-          rTimer = setTimeout(() => render(false), 80);
+          rTimer = setTimeout(() => { rebaseNow(); render(false); }, 80);
         });
         render(false);
       }
